@@ -1,0 +1,61 @@
+---
+const sectors = [
+  { name: 'Inmobiliarias', icon: 'home', color: 'blue', items: ['Deja de perseguir leads de portales.', 'Tu agente califica al interesado.', 'Envía la ficha técnica y agenda la visita automáticamente.'] },
+  { name: 'eCommerce', icon: 'shopping', color: 'amber', items: ['Automatización de post-venta.', 'Rastreo de pedidos y gestión de devoluciones.', 'Sugerencias de compra basadas en historial, sin intervención manual.'] },
+  { name: 'Agencias de Marketing', icon: 'megaphone', color: 'pink', items: ['Reportes automáticos y gestión de contenidos.', 'Centraliza la comunicación con clientes.', 'La IA redacta los primeros borradores.'] },
+  { name: 'Clínicas y Salud', icon: 'heart', color: 'rose', items: ['Gestión de citas y recordatorios por WhatsApp.', 'Reduce el ausentismo con confirmaciones automáticas.', 'Triaje inicial de consultas en tiempo real.'] },
+];
+
+const icons: Record<string, string> = {
+  shopping: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />',
+  home: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />',
+  megaphone: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />',
+  heart: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />',
+};
+
+const colorClasses: Record<string, string> = {
+  amber: 'from-amber-50 to-white border-amber-100',
+  blue: 'from-blue-50 to-white border-blue-100',
+  pink: 'from-pink-50 to-white border-pink-100',
+  rose: 'from-rose-50 to-white border-rose-100',
+};
+
+const iconColorClasses: Record<string, string> = {
+  amber: 'bg-amber-100 text-amber-600',
+  blue: 'bg-blue-100 text-blue-600',
+  pink: 'bg-pink-100 text-pink-600',
+  rose: 'bg-rose-100 text-rose-600',
+};
+---
+
+<section id="use-cases" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-dark mb-4">Soluciones diseñadas para tu sector.</h2>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        Tu industria no es la excepción. Veamos cómo OpenClaw se adapta a tu negocio.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      {sectors.map((sector) => (
+        <div class={`p-6 bg-gradient-to-br ${colorClasses[sector.color]} rounded-2xl border hover:shadow-lg transition-all duration-300 hover:-translate-y-1`}>
+          <div class={`w-12 h-12 ${iconColorClasses[sector.color]} rounded-xl flex items-center justify-center mb-4`}>
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" set:html={icons[sector.icon]} />
+          </div>
+          <h3 class="text-lg font-bold text-dark mb-3">{sector.name}</h3>
+          <ul class="space-y-2 text-sm text-slate-600">
+            {sector.items.map((item) => (
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
